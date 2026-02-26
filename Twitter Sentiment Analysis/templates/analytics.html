@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Analytics Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+</head>
+
+<body class="dashboard-modern">
+
+<div class="navbar">
+    <div class="logo">Sentiment AI</div>
+    <div class="menu">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/manual">Manual</a>
+        <a href="/upload">Upload</a>
+        <a href="/logout">Logout</a>
+    </div>
+</div>
+
+<section class="analytics-container">
+
+    <h1>Sentiment Analytics Dashboard 📊</h1>
+
+    <!-- Stats Cards -->
+    <div class="stats-grid">
+
+    <div class="stat-card total">
+        <h2>Total Predictions</h2>
+        <p class="counter" data-target="{{ total }}">0</p>
+    </div>
+
+    <div class="stat-card positive">
+        <h2>Positive 😊</h2>
+        <p class="counter" data-target="{{ positive }}">
+            0
+        </p>
+        <small>{{ positive_percent }}%</small>
+    </div>
+
+    <div class="stat-card negative">
+        <h2>Negative 😡</h2>
+        <p class="counter" data-target="{{ negative }}">
+            0
+        </p>
+        <small>{{ negative_percent }}%</small>
+    </div>
+
+    <div class="stat-card neutral">
+        <h2>Neutral 😐</h2>
+        <p class="counter" data-target="{{ neutral }}">
+            0
+        </p>
+        <small>{{ neutral_percent }}%</small>
+    </div>
+
+</div>
+
+    <!-- Charts -->
+    <div class="charts-section">
+        <canvas id="pieChart"></canvas>
+        <canvas id="barChart"></canvas>
+    </div>
+
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const positive = Number("{{ positive | default(0) }}");
+    const negative = Number("{{ negative | default(0) }}");
+    const neutral = Number("{{ neutral | default(0) }}");
+
+    const pieCtx = document.getElementById('pieChart').getContext('2d');
+
+    new Chart(pieCtx, {
+        type: 'pie',
+        data: {
+            labels: ['Positive 😊', 'Negative 😡', 'Neutral 😐'],
+            datasets: [{
+                data: [positive, negative, neutral],
+                backgroundColor: ['#4CAF50', '#F44336', '#FFC107']
+            }]
+        }
+    });
+
+    const barCtx = document.getElementById('barChart').getContext('2d');
+
+    new Chart(barCtx, {
+        type: 'bar',
+        data: {
+            labels: ['Positive 😊', 'Negative 😡', 'Neutral 😐'],
+            datasets: [{
+                label: 'Sentiment Count',
+                data: [positive, negative, neutral],
+                backgroundColor: ['#4CAF50', '#F44336', '#FFC107']
+            }]
+        }
+    });
+
+});
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const counters = document.querySelectorAll(".counter");
+
+    counters.forEach(counter => {
+        const target = +counter.getAttribute("data-target");
+        let count = 0;
+
+        const speed = 50;  // smaller = faster animation
+
+        const updateCounter = () => {
+            const increment = target / speed;
+
+            if (count < target) {
+                count += increment;
+                counter.innerText = Math.ceil(count);
+                setTimeout(updateCounter, 20);
+            } else {
+                counter.innerText = target;
+            }
+        };
+
+        updateCounter();
+    });
+
+});
+</script>
+</body>
+</html>

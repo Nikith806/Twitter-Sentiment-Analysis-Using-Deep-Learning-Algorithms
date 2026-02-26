@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Upload Dataset</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="dashboard-modern">
+
+<div class="navbar">
+    <div class="logo">Sentiment AI</div>
+    <div class="menu">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/logout">Logout</a>
+    </div>
+</div>
+
+<section class="manual-container">
+
+    <h1>Upload CSV Dataset 📂</h1>
+
+    <form method="POST" enctype="multipart/form-data" class="manual-form">
+
+        <label for="file">Select CSV File:</label>
+        <input type="file" name="file" id="file" required>
+
+        <button type="submit" class="card-btn">
+            Upload & Predict
+        </button>
+
+    </form>
+
+    {% if summary %}
+        <div class="prediction-result">
+            <h2>Prediction Summary 📊</h2>
+            <p>Positive 😊 : {{ summary.positive }}</p>
+            <p>Negative 😡 : {{ summary.negative }}</p>
+            <p>Neutral 😐 : {{ summary.neutral }}</p>
+        </div>
+    {% endif %}
+
+</section>
+
+</body>
+</html>

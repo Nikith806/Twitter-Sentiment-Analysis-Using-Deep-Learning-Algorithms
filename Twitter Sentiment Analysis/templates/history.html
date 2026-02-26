@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Prediction History</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="dashboard-modern">
+
+<div class="navbar">
+    <div class="logo">Sentiment AI</div>
+    <div class="menu">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/analytics">Analytics</a>
+        <a href="/manual">Manual</a>
+        <a href="/upload">Upload</a>
+        <a href="/logout">Logout</a>
+    </div>
+</div>
+
+<section class="history-container">
+
+    <h1>Prediction History 📜</h1>
+    <a href="/download" class="download-btn">
+    Download History as CSV ⬇
+</a>
+
+  {% if records %}
+<div class="table-wrapper">
+    <table>
+        <thead>
+            <tr>
+                <th>Tweet</th>
+                <th>Sentiment</th>
+                <th>Date & Time</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in records %}
+            <tr>
+                <td>{{ row.tweet }}</td>
+                <td>{{ row.sentiment }}</td>
+                <td>{{ row.created_at }}</td>
+                <td>
+                    <a href="/delete/{{ row.id }}" 
+                       class="delete-btn"
+                       onclick="return confirm('Are you sure you want to delete this record?');">
+                        Delete
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+    <p>No prediction history found.</p>
+{% endif %}
+
+</section>
+
+</body>
+</html>

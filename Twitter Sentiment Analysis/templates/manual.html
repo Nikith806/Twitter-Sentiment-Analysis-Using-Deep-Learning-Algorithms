@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Manual Tweet Analysis</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+</head>
+
+<body class="dashboard-modern">
+
+<div class="navbar">
+    <div class="logo">Sentiment AI</div>
+    <div class="menu">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/logout">Logout</a>
+    </div>
+</div>
+
+<section class="manual-container">
+
+    <h1>Manual Tweet Analysis 📝</h1>
+
+    <form method="POST" class="manual-form">
+
+        <label for="tweet">Enter Tweet:</label>
+
+        <textarea 
+            id="tweet"
+            name="tweet"
+            rows="4"
+            placeholder="Type your tweet here..."
+            required>
+        </textarea>
+
+        <button type="submit" class="card-btn">
+            Predict Sentiment
+        </button>
+
+    </form>
+
+    {% if result %}
+        <div class="prediction-result">
+            <h2>Latest Prediction: {{ result }}</h2>
+        </div>
+    {% endif %}
+
+    <div class="chart-container">
+        <h2>Sentiment Analytics 📊</h2>
+
+        <canvas id="pieChart">Your browser does not support canvas.</canvas>
+        <canvas id="barChart">Your browser does not support canvas.</canvas>
+    </div>
+
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const positive = Number("{{ positive | default(0) }}");
+    const negative = Number("{{ negative | default(0) }}");
+    const neutral = Number("{{ neutral | default(0) }}");
+
+    const pieCtx = document.getElementById('pieChart').getContext('2d');
+
+    new Chart(pieCtx, {
+        type: 'pie',
+        data: {
+            labels: ['Positive 😊', 'Negative 😡', 'Neutral 😐'],
+            datasets: [{
+                data: [positive, negative, neutral],
+                backgroundColor: ['#4CAF50', '#F44336', '#FFC107']
+            }]
+        }
+    });
+
+    const barCtx = document.getElementById('barChart').getContext('2d');
+
+    new Chart(barCtx, {
+        type: 'bar',
+        data: {
+            labels: ['Positive 😊', 'Negative 😡', 'Neutral 😐'],
+            datasets: [{
+                label: 'Sentiment Count',
+                data: [positive, negative, neutral],
+                backgroundColor: ['#4CAF50', '#F44336', '#FFC107']
+            }]
+        }
+    });
+
+});
+</script>
+
+</body>
+</html>

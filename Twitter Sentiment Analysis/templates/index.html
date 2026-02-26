@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Twitter Sentiment Analysis</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">Sentiment AI</div>
+        <div class="menu">
+            <a href="/">Home</a>
+            <a href="/about">About</a>
+            <a href="/login">Login</a>
+            <a href="/register" class="nav-btn">Register</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Twitter Sentiment Analysis System</h1>
+            <p>
+                Analyze tweets and classify them into 
+                <strong>Positive 😊</strong>, 
+                <strong>Negative 😡</strong>, or 
+                <strong>Neutral 😐</strong> 
+                using deep learning technology.
+            </p>
+            <a href="/register" class="btn-primary">Get Started</a>
+        </div>
+
+        <!-- Emoji Background -->
+        <div id="emoji-container"></div>
+    </section>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

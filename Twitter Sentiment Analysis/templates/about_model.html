@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>About Model - Sentiment AI</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="dashboard-modern">
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <div class="logo">Sentiment AI</div>
+        <div class="menu">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/analytics">Analytics</a>
+            <a href="/history">History</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </div>
+
+    <section class="about-container">
+
+        <h1>About the Sentiment Analysis Model 🤖</h1>
+
+        <div class="about-card">
+            <h2>📊 Dataset Used</h2>
+            <p>
+                The model was trained using the Sentiment140 dataset, which contains
+                1.6 million tweets labeled as positive and negative sentiments.
+                The dataset was preprocessed to remove noise such as URLs,
+                mentions, hashtags, and special characters.
+            </p>
+        </div>
+
+        <div class="about-card">
+            <h2>🧠 Model Architecture</h2>
+            <p>
+                The system uses a Deep Learning model based on LSTM
+                (Long Short-Term Memory) networks.
+                LSTM is effective for Natural Language Processing tasks
+                because it captures long-term dependencies in sequential text data.
+            </p>
+        </div>
+
+        <div class="about-card">
+            <h2>⚙️ Training Details</h2>
+            <ul>
+                <li>Tokenizer used for text vectorization</li>
+                <li>Padding applied to maintain uniform sequence length</li>
+                <li>Model trained for multiple epochs</li>
+                <li>Binary cross-entropy loss function</li>
+                <li>Adam optimizer used for optimization</li>
+            </ul>
+        </div>
+
+        <div class="about-card">
+            <h2>📈 Performance</h2>
+            <p>
+                The trained model achieves approximately 80–85% accuracy
+                on validation data. It classifies tweets into
+                Positive, Negative, and Neutral categories.
+            </p>
+        </div>
+
+        <div class="about-card">
+            <h2>💻 Technologies Used</h2>
+            <ul>
+                <li>Python</li>
+                <li>Flask Framework</li>
+                <li>TensorFlow / Keras</li>
+                <li>MySQL Database</li>
+                <li>HTML, CSS, JavaScript</li>
+                <li>Chart.js for Visualization</li>
+            </ul>
+        </div>
+
+    </section>
+
+</body>
+</html>

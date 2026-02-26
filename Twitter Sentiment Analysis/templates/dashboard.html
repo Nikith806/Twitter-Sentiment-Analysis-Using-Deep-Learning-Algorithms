@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html pythlang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - Sentiment AI</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="dashboard-modern">
+
+    <!-- ================= NAVBAR ================= -->
+    <div class="navbar">
+        <div class="logo">Sentiment AI</div>
+        <div class="menu">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/manual">Manual</a>
+            <a href="/upload">Upload</a>
+            <a href="/analytics">Analytics</a>
+            <a href="/history">History</a>
+            <a href="/about-model">About Model</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </div>
+
+    <!-- ================= MAIN SECTION ================= -->
+    <section class="dashboard-container">
+
+        <h1 class="welcome-text">Welcome {{ username }} 👋</h1>
+
+        <p class="dashboard-subtext">
+            Analyze tweets, upload datasets, explore analytics and understand the deep learning model behind the system 📊
+        </p>
+
+        <!-- ================= DASHBOARD CARDS ================= -->
+        <div class="dashboard-cards-modern">
+
+            <!-- Manual Analysis -->
+            <div class="modern-card">
+                <div class="card-icon">📝</div>
+                <h3>Manual Tweet Analysis</h3>
+                <p>Enter a single tweet and predict its sentiment instantly.</p>
+                <a href="/manual" class="card-btn">Open</a>
+            </div>
+
+            <!-- Upload Dataset -->
+            <div class="modern-card">
+                <div class="card-icon">📂</div>
+                <h3>Upload Dataset</h3>
+                <p>Upload CSV file to analyze bulk tweets efficiently.</p>
+                <a href="/upload" class="card-btn">Upload</a>
+            </div>
+
+            <!-- Analytics -->
+            <div class="modern-card">
+                <div class="card-icon">📊</div>
+                <h3>Analytics Dashboard</h3>
+                <p>Visualize sentiment trends using charts and statistics.</p>
+                <a href="/analytics" class="card-btn">View</a>
+            </div>
+
+            <!-- History -->
+            <div class="modern-card">
+                <div class="card-icon">📜</div>
+                <h3>Prediction History</h3>
+                <p>View all your past predictions and manage records.</p>
+                <a href="/history" class="card-btn">View</a>
+            </div>
+
+            <!-- About Model -->
+            <div class="modern-card">
+                <div class="card-icon">🤖</div>
+                <h3>About Model</h3>
+                <p>Learn about dataset, model architecture and training process.</p>
+                <a href="/about-model" class="card-btn">Explore</a>
+            </div>
+
+        </div>
+
+        <!-- ================= MINI ANALYTICS PREVIEW ================= -->
+        <div class="mini-analytics">
+            <h2>Live Sentiment Overview</h2>
+
+            <div class="fake-graph">
+                <div class="bar positive"></div>
+                <div class="bar neutral"></div>
+                <div class="bar negative"></div>
+            </div>
+
+            <div class="legend">
+                <span>😊 Positive</span>
+                <span>😐 Neutral</span>
+                <span>😡 Negative</span>
+            </div>
+        </div>
+
+    </section>
+
+</body>
+</html>
